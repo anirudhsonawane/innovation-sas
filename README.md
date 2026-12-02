@@ -1,76 +1,44 @@
-# TICKETr - Powered by, SHUB.innovation
+# Innovation SAS — TICKETr
 
-Ticket marketplace landing page and booking experience built with Next.js 16.1.6 (App Router + Turbopack) and next-auth for credential + OAuth sign-in.
+A full-stack event ticketing platform powered by SHUB.innovation, designed to simplify event discovery, ticket booking, online payments, and digital ticket management.
 
-## Getting started
+## Features
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create a `.env.local` by copying `.env.example` and filling in the required values (MongoDB + at least one OAuth provider). Recommended keys:
-   ```env
-   MONGODB_URI=
-   NEXTAUTH_SECRET=
+- Responsive event landing page
+- Interactive venue and ticket selection
+- User registration and authentication
+- OAuth and credential-based login
+- Razorpay payment integration
+- Server-side payment verification
+- QR-based digital tickets
+- Personalized ticket wallet
+- Automated email functionality
+- REST API and database integration
 
-   GOOGLE_CLIENT_ID=
-   GOOGLE_CLIENT_SECRET=
-   APPLE_CLIENT_ID=
-   APPLE_CLIENT_SECRET=
-   FACEBOOK_CLIENT_ID=
-   FACEBOOK_CLIENT_SECRET=
-   GITHUB_ID=
-   GITHUB_SECRET=
-   ```
-3. Run the dev server:
-   ```bash
-   npm run dev        # webpack
-   npm run dev:turbo  # Turbopack experiment
-   ```
-4. Build for production:
-   ```bash
-   npm run build
-   npm run start
-   ```
+## Tech Stack
 
-## Project structure
+- **Frontend:** Next.js 16, React 19, TypeScript
+- **Styling:** Tailwind CSS, Framer Motion
+- **Backend:** Next.js API Routes
+- **Database:** MongoDB
+- **Authentication:** NextAuth.js, bcrypt
+- **Payments:** Razorpay
+- **Email:** Nodemailer
+- **Ticket Generation:** QRCode, PDF-Lib
 
-| Directory | Purpose |
-| --- | --- |
-| `app/` | Next.js App Router routes, layouts, and components. Subfolders include `api/` handlers, `booking`, `pricing` (public landing + pricing cards), `ticket-wallet` (user ticket vault), auth flows (`login`, `signup`, etc.), and shared UI (`components/`, `lib/`, `providers.tsx`). |
-| `public/` | Static assets (icons, background images, manifest, service worker). |
-| `scripts/` | Utility scripts and helpers (used during development/workflows). |
-| `types/` | Shared TypeScript definitions and helper helpers for the project. |
-| `.next/` | Build output (ignored in git). |
+## Getting Started
 
-Key files:
-| File | Description |
-| --- | --- |
-| `package.json` | Defines scripts and dependencies (Next.js, React 19, next-auth, MongoDB, Razorpay, Tailwind 4). |
-| `next.config.ts` | Next.js configuration (Turbopack defaults). |
-| `app/api/auth/[...nextauth]/options.ts` | Centralized next-auth options (providers, callbacks, MongoDB integration). |
-| `app/api/auth/[...nextauth]/route.ts` | Handler that re-exports `NextAuth` GET/POST. |
-| `app/api/tickets/route.ts` | Secured API route (uses `getServerSession`). |
-| `app/pricing/page.tsx` | Pricing-focused route that renders `TicketsPricing` with the marketing layout. |
-| `app/ticket-wallet/page.tsx` | Authenticated ticket wallet that fetches `/api/tickets` and shows saved passes. |
-| `app/layout.tsx` + `app/globals.css` | Theme, fonts, and global styles (Tailwind 4-powered). |
-| `app/page.tsx` + `app/booking/page.tsx` | Landing page + protected booking flow UI. |
+```bash
+git clone https://github.com/anirudhsonawane/innovation-sas.git
+cd innovation-sas
+npm install
+npm run dev
+```
 
-## Authentication & data
+Configure the required MongoDB, NextAuth, Razorpay, and email environment variables before running the application.
 
-- Credentials + OAuth providers are configured in `app/api/auth/[...nextauth]/options.ts`. Credentials use MongoDB to validate `passwordHash` (via `bcryptjs`), while OAuth routes upsert the user on sign-in.
-- Protected pages and API routes import `authOptions` to call `getServerSession`.
-- MongoDB helpers live under `app/lib/mongodb` and default database name is `ticket-r`. Use `MONGODB_URI` + optional `MONGODB_DB`.
+## Author
 
-## Scripts
+**Anirudh Sonawane**
 
-- `npm run dev`: Webpack dev server (default).  
-- `npm run dev:turbo`: Start Next.js with Turbopack.  
-- `npm run build`: Create production build.  
-- `npm run start`: Run the compiled production server.  
-- `npm run lint`: Run ESLint (Next.js config).
-
-## Notes
-
-- The project uses Tailwind CSS 4 (`@tailwindcss/postcss`) and PostCSS 8 via the `@theme inline` syntax in `globals.css`.
-- Fonts are served via the local stack (`"Poppins", "Inter", "Segoe UI", system-ui, sans-serif`) to avoid remote fetches from Google Fonts.
+GitHub: [@anirudhsonawane](https://github.com/anirudhsonawane)
